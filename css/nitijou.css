@@ -7,28 +7,120 @@ body{
     font-size: 15px;
     line-height: 1.5;
     color: #333;
+    background-image: linear-gradient(
+        rgba(10, 8, 5, 0.45),
+        rgba(10, 8, 5, 0.65)
+    ), url("../assets/img/index-background.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
 /*##################################################*/
 
-/*###################ヘッダーのスタイル##############*/
-.header{
+/*##################################################*/
+
+.site-header {
     display: flex;
     justify-content: space-between;
-    background-color: #f3f3f3;
-    position: fixed;
-    top: 0;
-    width: 100%;
-}
-.header .button{
-    transition: background-color 0.3s ease;
-    width: 25%;
+    align-items: center;
+
+    padding: 20px 30px;
+
+    border-bottom: 1px solid #b6a88b;
+
+    color: #d5e6c5;
 }
 
-.header .button:hover{
-    background-color: #7c7c7c;
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-.header .button .move{
+.cpu-icon {
+    font-size: 45px;
+    color: #a6e69c;
+    text-shadow:
+    0 0 5px  #00ff00,
+    0 0 10px #00ff00;
+}
+
+.site-logo h1 {
+    margin: 0;
+    font-size: 30px;
+    text-shadow:
+    0 0 5px  #00ff00,
+    0 0 10px #00ff00;
+}
+
+.site-logo p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    text-shadow:
+    0 0 5px  #00ff00,
+    0 0 10px #00ff00;
+}
+
+.update-info {
+    font-size: 12px;
+}
+
+/*#########付箋スタイル###########*/
+.style{
+    display: inline;
+}
+
+.side-menu {
+    margin: 30px 20px 0 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu-item {
+    width: 15vw;
+    display: inline-block;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px;
+
+    background: linear-gradient(to right, #7e6e58, #855d2a);
+    color: #30271d;
+
+    text-decoration: none;
+
+    transform: rotate(-2deg);
+
+    box-shadow:
+        2px 4px 8px rgba(0, 0, 0, 0.4);
+
+    transition: 0.3s;
+}
+
+.menu-item:nth-child(even) {
+    transform: rotate(1.5deg);
+}
+
+.menu-item:hover {
+    transform: rotate(0deg) scale(1.2);
+}
+
+.menu-item.active {
+    background: linear-gradient(to right, #78a26e, #35ae2a);
+}
+
+.menu-item span {
+    font-size: 25px;
+}
+
+.style .title{
+    font-size: 40px;
     text-align: center;
+    padding-top: 60px;
+    color: #ffffff;
+    text-shadow:
+    0 0 5px  #00ff00,
+    0 0 10px #00ff00;
 }
-/*###################################################*/
+
+/*#########################*/
