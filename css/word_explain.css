@@ -121,7 +121,70 @@ body{
     0 0 5px  #00ff00,
     0 0 10px #00ff00;
 }
-/*###################################################*/
+/*######################折り畳み機構##########################*/
+
+/* 折りたたみ全体 */
+details {
+    width: 90%;
+    margin: 15px auto;
+
+    background: rgba(5, 20, 13, 0.95);
+
+    border: 1px solid #36E878;
+    border-radius: 5px;
+
+    color: #D5F5DF;
+
+    box-shadow:
+        0 0 5px rgba(54, 232, 120, 0.2);
+    interpolate-size: allow-keywords;
+}
+
+/* 見出し部分 */
+details summary {
+    padding: 15px;
+
+    color: #65FF9B;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* 開いたときの見出し */
+details[open] summary {
+    border-bottom: 1px solid #267B4A;
+}
+
+/* 中身 */
+.details-content {
+    padding: 15px;
+
+    line-height: 1.8;
+    color: #D5F5DF;
+}
+
+/* 見出しにカーソルを合わせたとき */
+details summary:hover {
+    background: rgba(54, 232, 120, 0.1);
+}
+
+/* 開閉する内容部分 */
+details::details-content {
+    display: block;
+
+    block-size: 0;
+    overflow: hidden;
+
+    transition:
+        block-size 0.2s ease,
+        content-visibility 0.2s allow-discrete;
+}
+
+/* 開いたとき */
+details[open]::details-content {
+    block-size: auto;
+}
+
 
 /*#######################文章#########################*/
 
