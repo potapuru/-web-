@@ -22,7 +22,7 @@
         </div>
 
         <div class="update-info">
-            最終更新日 2026/11/19
+            最終更新日 2026/12/10
         </div>
     </header>
     
@@ -40,7 +40,7 @@
 
     <a href="./nitijou.html" class="menu-item">
         <span>⚒</span>
-        開発記録
+        最小化までの道
     </a>
 
     <a href="./word_explain.html" class="menu-item">
@@ -59,19 +59,19 @@
         <p class="text-a remark">みなさんCPUと聞かれて何が思い浮かびますか。<br>
             「コンピューターの処理をしているところ」や「パソコンの中心的な存在」と思う人が多いのではないでしょうか。<br>
             しかし、CPUの仕組みについてまで、詳しく知ってるよという人はほとんどいないのではないかと思います。<br>
-            ここではそんな皆さんのために、僕たちが実際に作ったCPUを用いてCPUとは何なのか。どういう仕組みなのかについて解説していこうと思います。</p>
+            ここではそんな皆さんに向けて、僕たちが実際に作ったCPUを用いてCPUとは何なのか。どういう仕組みなのかについて解説していこうと思います。</p>
     </section>
 
     <section class = "table">
         <h1 class = "title">目次</h1>
         <li class = "link"><a href="#first">1、作り始めたきっかけ</a></li>
-        <li class = "link"><a href="#second">2、CPUとは </a></li>
-        <li class = "link"><a href="#third">3、 </a></li>
-        <li class = "link"><a href="#fourth">4、 </a></li>
-        <li class = "link"><a href="#fifth">5、 </a></li>
-        <li class = "link"><a href="#sixth">6、 </a></li>
-        <li class = "link"><a href="#seventh">7、 </a></li>
-        <li class = "link"><a href="#eigth">8、 </a></li>
+        <li class = "link"><a href="#second">2、CPUについて</a></li>
+        <li class = "link"><a href="#third">3、 6bitとは?</a></li>
+        <li class = "link"><a href="#fourth">4、 CPUの構造</a></li>
+        <li class = "link"><a href="#fifth">5、 命令について</a></li>
+        <li class = "link"><a href="#sixth">6、 CPUの動作原理</a></li>
+        <li class = "link"><a href="#seventh">7、 実際に動かそう</a></li>
+        <li class = "link"><a href="#eighth">8、 </a></li>
     </section>
 
     <section id="first">
@@ -80,19 +80,148 @@
             そして、僕を含めたほか三人のメンバーが誘われたことで、四人でチームとしてCPU開発を進めることになりました。
             ここで軽くメンバー紹介をしておきましょう。<br></p>
             <p class="text-a member">
-            まず一人目、僕たちを誘ってくれた張本人であり、チームリーダーでもある、<span class="strong">「I」</span>です。<br>
-            次に二人目、チーム内では主にを担当している、<span class="strong">「T」</span>です。<br>
-            三人目、チーム内でを担当している、<span class="strong">「S」</span>です。<br>
-            最後に四人目、このWebサイトを作っている、<span class="strong">「F」</span>です。<br></p>
+            まず一人目、僕たちを誘ってくれた張本人であり、チームリーダーでもある、<span class="yellow">「I」</span>です。<br>
+            次に二人目、チーム内では主にを担当している、<span class="yellow">「T」</span>です。<br>
+            三人目、チーム内でを担当している、<span class="yellow">「S」</span>です。<br>
+            最後に四人目、このWebサイトを作っている、<span class="yellow">「F」</span>です。<br></p>
         <p class="text-a">今後文章内で「I」とか「S」とかと出たら、メンバーのことについて言っているのだなあと思ってください。<br>
             では次に行きましょう。</p>
     </section>
     
     <section id="second">
-        <h1 class="title second-title">2.CPUとは</h1>
-        <p class="text-a">私たちはよくCPUと言っていますが、そもそもCPUとは何のことなのでしょうか。<br>
-            CPUとは<span class="strong">「Central Processing Unit」</span>の略であり、日本語では<span class="strong">中央処理装置</span>と言われます。<br>
-            名前のとおりコンピュータ全体の処理を中心的に行う場所であり、CPUの性能によってコンピュータの性能が決まるといっても過言ではありません。</p>
+        <h1 class="title second-title">2.CPUについて</h1>
+        <p class ="text-a">私たちはよくCPUと言っていますが、そもそもCPUとは何のことなのでしょうか。<br>
+            皆さんがパソコンやスマホを使って作業をするとき、何なら今このサイトを見ている間もCPUは働き続けています。<br>
+            CPUー<span class="yellow">「Central Processing Unit」</span>の略であり、日本語では<span class="yellow">中央処理装置</span>と言われます。<br>
+            名前のとおりコンピュータ全体の処理を中心的に行う場所であり、CPUの性能によってコンピュータの性能が決まるといっても過言ではありません。<br>
+            そんなCPU、実はやっていることを一つ一つ見ていけば、それらはとても単純な事なんです。<br>
+            二つの数を足すー二つの数を比べるーデータを読み込む—書き換えるーなど実はCPUが行っていることはとてもシンプルなんです。
+            CPUの働きについては、料理を作ることと似ているでしょう。<br>
+            私たちが料理を作るとき、たいていはレシピを見て作るでしょう。そのレシピがCPUでは<span class="red">プログラム</span>にあたります。<br>
+            また、料理には包丁やフライパンなどの器具も欠かせないでしょう。これらの器具のことをCPUでは<span class="red">演算装置</span>または<span class="red">ALU</span>と呼びます。<br>
+            加えて、そもそも料理をするにあたって、調理台などのスペースがないとできないはずです。このスペースのことをCPUでは<span class="red">メモリ</span>と呼びます。<br>
+            また、料理するときに切った野菜などはまな板や小皿の上に一時的においておくこともあるかと思います。
+            このときのまな板や小皿などの小さなスペースを<span class="red">レジスタ</span>と呼びます。<br>
+            </p>
+
+        <table class="table-a">
+            <thead>
+                <tr>
+                    <th>CPUのパーツ</th>
+                    <th>料理のたとえ</th>
+                    <th>役割</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>CPU</td>
+                    <td>料理人</td>
+                    <td>中心的な処理を行う</td>
+                </tr>
+                <tr>
+                    <td>プログラム</td>
+                    <td>レシピ</td>
+                    <td>処理の手順を記述</td>
+                </tr>
+                <tr>
+                    <td>演算装置・ALU</td>
+                    <td>包丁やフライパン</td>
+                    <td>計算処理を行う</td>
+                </tr>
+                <tr>
+                    <td>メモリ</td>
+                    <td>調理台</td>
+                    <td>大量のデータを保存する</td>
+                </tr>
+                <tr>
+                    <td>レジスタ</td>
+                    <td>まな板や小皿</td>
+                    <td>一時的なデータ保存を行う</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="text-a">ここで、CPUの処理の流れについてみてみましょう。<br>
+        ①メモリから次の命令を持ってくる<br>
+        ②持ってきた命令が何を命令しているのか解釈する<br>
+        ③命令の指示を実行する<br>
+        たったの３ステップです、簡単ですね。ですがCPUはこの処理を一秒間に数十億回と繰り返すことで
+        私たちがふっだん使っているスマホやパソコンでの処理を行っているのです。
+        ではCPUの性能はどのように決まるのでしょうか。料理が具材や調理器具、料理人の腕前などで決まるようにCPUにもその能力を決めるものがあります。<br>
+        </p>
+        <hr class="bar">
+        <div class="section-1"><p class="text-a">CPUの性能を決めるものーそれは主にコア数、クロック周波数、キャッシュメモリの3つです。<br>
+            簡単に説明すると、<br>
+            <span class="red">コア数</span>　　　<span class="yellow">同時に何個の処理を行えるか</span><br>
+            <span class="red">クロック周波数</span>　　　<span class="yellow">一秒間に何回処理を行えるか</span><br>
+                <span class="text-b">例えばクロック周波数が1GHz(ギガヘルツ)なら、一秒間に10憶回の処理を行うことができます。<br></span>
+            <span class="red">キャッシュメモリ</span>　　　<span class="yellow">どのくらいの量のデータを一時的に保持できるか。</span><br>
+                <span class="text-b">一時的に保存できる情報量が増えるほど、情報の取り出しにかかる時間が減るので結果として処理能力が高くなります。</span></p>
+        <img src="../assets/img/cpu-introduce-1.jpeg" alt="https://placehold.jp/150x150.png" class="image-1"></div>
+        <p class="text-a">これも料理にたとえてみましょう<br>
+        コア数の増加はいわば料理人の数が増えるようなものです。料理人が増えるほど一度にたくさんの料理が作れるので、
+        短時間でたくさんの料理をお客さんに届けることができます。<br>
+        クロック周波数の増加は料理人一人一人の腕前が上がるようなことです。料理人の腕前が上がるほど一人でよりたくさんの料理を作ることができます。<br>
+        キャッシュメモリの増加は冷蔵庫の量量が増えるようなことです。冷蔵庫にたくさんの食材が入っていれば、いちいち買い物に行く手間が減るので結果として
+        時短につながります。
+        </p>
+        <hr class="bar">
+
+        <p class="text-a">CPUとはどういうものかについて説明も終わったところで、ここで皆さんに私たちが今回作った6bitCPU
+            をご覧いただきましょう。<br>これがわたしたちが作った6bitCPUです！
+        </p>
+        <img src="https://placehold.jp/150x150.png" alt="https://placehold.jp/150x150.png" class="image-2">
+
+        <p class="text-a">...まあ正直CPUの仕組みについてあまり知らない人からしたら、どういうことが分からないと思います。
+            (<span class="delete">私もよくわからない</span>)
+            ですが、今回このwebページを作るにあたり<span class="yellow">「I」</span>を中心としたメンバーからCPUの仕組みについて教わってきました。
+            彼らの力のおかげでこのページを完成させることができたといっても過言ではないでしょう。<br>
+            それでは解説を始めていきましょう。
+        </p>
+            
+    </section>
+
+    <section id="third">
+        <h1 class="title third-title">3.6bitとは?</h1>
+        <p class ="text-a">
+            先ほどわたしたちは「6bitCPUを作った」といいましたが、6bitとは何なのでしょうか。<br></p>
+            <div class="section-1"><p class="text-a">まずbitというのは、0と1の2つの情報を持つものです。なので、例えば1bitなら、0と1の2つ、2bitなら
+            00,01,10,11の4つの情報を表すことができ、bit数が増えるほど、扱うことができる情報量も指数関数的に上昇していき、
+            一般にbit数がnの時は2のn乗個の情報を扱うことができます。<br>
+            今回は6bitということで、全部で2の6乗=64個の情報を扱うことができます。
+        </p>
+        <img src="../assets/img/cpu-introduce-third-1.jpeg" alt="https://placehold.jp/150x150.png" class="image-1">
+       </div>
+       <p class="text-a">そんなbitですが、bitが0と1という情報を表しているというのは、私たち人間にとっての感覚であり、
+        コンピュータ自身は0と1をどのように区別しているのでしょうか。<br>
+        答えは<span class="yellow">電圧</span>の強さです。コンピュータは電圧が高いか低いかで0と1を区別しています。<br>
+        通常、電圧が高い場合を1,低い場合を0として扱います。しかし、電圧が高いから1を割り当てるというのは、
+        人間の主観でしかなく、実際には電圧が低いときに0,高い場合を1として扱うものもあります。前者を「<span class="red">正論理</span>」、
+        後者を「<span class="red">負論理</span>」と呼びます。<br>
+        ちなみに今回私たちがつくったCPUは正論理で作られています。<br><hr class="bar"></p>
+        <p class="text-a">
+        次に、6bitにした理由です。通常自作でCPUを作るときは4bitや8bitなど、2の累乗の形となるbit
+        数で作るのが一般的です。なぜなら、CPU自体が0と1の二つの情報のみで処理を行うため、必然的に2の累乗の形の
+        ほうが、様々な設計がうまくまとまりやすいからです。しかし、今回私たちはあえて6bitという2の累乗ではない
+        bit数でCPUを作ることにしました。これには僕たちのリーダーである<span class="yellow">「I」</span>
+        の考えが色濃く表れています。<br>
+        彼はCPUの汎用性と最小性の両立を追い求めることを目標としており、今回それらを両立したCPUの開発を目標としています。
+        しかし、主流の一つである8bitだと
+        設計で無駄になっているところが多く、最小性に反します。また、4bitだと今度は汎用性が乏しくなり
+        特定の動作しかできなくなってしまいます。そこで、汎用性と最小性を兼ね備えることのできる可能性があるとして、
+        私たちが注目したのが6bitです。6bitであれば、8bitよりも最小性を兼ね備えつつ、4bitよりも汎用性が高くなります、
+        また、6bit自体あまりCPU開発に使われていないので自分たち自身で様々な効率化の研究を進めることもできます。<br>
+        そのような理由で、私たちは6bitのCPUを作ることにしました。
+        </p>
+
+    </section>
+
+    <section id="fourth">
+        <h1 class="title fourth-title">4.CPUの構造</h1>
+        <p class="text-a">これまでのチャプターで、CPUとは何かについてと、bitについて話してきました。
+            次はCPUの構造についてお話しします。ここからがこのページの本番といっても過言ではありません。
+
+        </p>
     </section>
 </body>
 </html>

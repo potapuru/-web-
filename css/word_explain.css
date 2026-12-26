@@ -10,8 +10,8 @@ body{
     color: #333;
     background-color: #ffcfcf;
     background-image: linear-gradient(
-        rgba(10, 8, 5, 0.45),
-        rgba(10, 8, 5, 0.65)
+        rgba(10, 8, 5, 0.65),
+        rgba(10, 8, 5, 0.85)
     ), url("../assets/img/index-background.png");
     background-size: cover;
     background-position: center;
@@ -123,49 +123,54 @@ body{
 }
 /*###################################################*/
 
-/*################タイトル############################*/
+/*#######################文章#########################*/
 
 .title{
-    font-size: 60px;
-    text-align: center;
-    padding-top: 60px;
-}
-
-.maeoki{
-    
-}
-
-.maeoki .a{
-    font-size: 25px;
-    margin: 5px 40px 0 40px;
-}
-
-/*####################################################*/
-
-/*######################目次######################*/
-
-.mokuji {
-    margin: 60px 50px 0 50px;
-    border: 2px solid #000000;
-}
-
-.mokuji .titl{
-    margin: 10px 20px 0 40px;
+    margin: 10px 20px 0 20px;
     font-size: 75px;
+    color: #adffff;
+    text-shadow:
+    0 0 5px  #00ffff,
+    0 0 10px #00ffff,
+    0 0 15px #00ffff;
 }
 
-.mokuji .a{
+.text-a{
+    font-size: 20px;
+    color: #b4b4b4;
+    margin: 10px 60px 10px 60px;
+    text-shadow:
+    0 0 5px  #00ff00,
+    0 0 10px #00ff00;
+}
+
+.text-b{
+    font-size: 15px;
+    margin: 10px 60px 10px 60px;
+    color: #b4b4b4;
+    text-shadow:
+    0 0 5px #b4b4b4;
+}
+
+.strong{
+    text-shadow:
+    0 0 5px  #ffff00,
+    0 0 10px #ffff00;
+}
+
+/*######################索引######################*/
+
+.table {
+    font-size: 60px;
+    margin: 60px 50px 0 50px;
+    border: 2px solid #00ffff;
+    text-shadow:
+    0 0 5px  #00ffff,
+    0 0 10px #00ffff;
+}
+
+.table .link{
     margin: 10px 50px 0 100px;
     font-size: 20px;
-   
-}
-
-/*###############################################*/
-
-#cpu{
-    margin: 100px 0 0 50px;
-}
-
-#cpu .titl{
-
+    color: #00ff00;
 }

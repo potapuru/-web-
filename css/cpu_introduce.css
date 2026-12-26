@@ -9,8 +9,8 @@ body{
     line-height: 1.5;
     color: #333;
     background-image: linear-gradient(
-        rgba(10, 8, 5, 0.45),
-        rgba(10, 8, 5, 0.65)
+        rgba(10, 8, 5, 0.65),
+        rgba(10, 8, 5, 0.85)
     ), url("../assets/img/index-background.png");
     background-size: cover;
     background-position: center;
@@ -131,10 +131,102 @@ body{
     0 0 10px #00ff00;
 }
 
-.strong{
+.text-b{
+    font-size: 17px;
+    color: #b4b4b4;
+    margin: 10px 60px 10px 60px;
+    text-shadow:
+    0 0 5px  #00ff00,
+    0 0 10px #00ff00;
+}
+
+.yellow{
     text-shadow:
     0 0 5px  #ffff00,
     0 0 10px #ffff00;
+    
+}
+
+.red{
+    text-shadow:
+    0 0 5px  #ff0000,
+    0 0 10px #ff0000;
+}
+
+.bar{
+    margin: 2vw 5vw;
+    color: #63636300;
+}
+
+.delete{
+    text-decoration: line-through;
+}
+
+/*#######################画像#########################*/
+
+.image-1{
+    display: block;
+    margin: 20px 20px 20px 20px;
+    max-width: 80vw;
+    height: 100px;
+}
+
+/*#######################表#########################*/
+.table-a {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+
+    background: rgba(5, 20, 13, 0.95);
+
+    border: 1px solid #36E878;
+
+    color: #D5F5DF;
+
+    /* 外側の緑色の発光 */
+    box-shadow:
+        0 0 5px rgba(54, 232, 120, 0.3);
+}
+
+/* 見出し */
+.table-a th {
+    background: rgba(25, 90, 50, 0.5);
+
+    color: #73B98C;
+
+    text-align: left;
+
+    padding: 15px;
+
+    border-bottom: 1px solid #36E878;
+}
+
+/* 各セル */
+.table-a td {
+    padding: 15px;
+
+    border-bottom: 1px solid
+        rgba(54, 232, 120, 0.2);
+}
+
+/* 偶数行 */
+.table-a tbody tr:nth-child(even) {
+    background: rgba(30, 70, 45, 0.25);
+}
+
+/* カーソルを合わせたとき */
+.table-a tbody tr:hover {
+    background: rgba(54, 232, 120, 0.12);
+}
+
+/* 強調したい文字 */
+.table-a .highlight {
+    color: #65FF9B;
+
+    font-weight: bold;
+
+    text-shadow:
+        0 0 7px rgba(54, 232, 120, 0.6);
 }
 
 
@@ -169,8 +261,52 @@ body{
     margin: 0 75px 10px 75px;
 }
 
+
+
 /*##########second section#########*/
 
-.second-title{
+#second-title{
+    margin: 50px 0 0 50px;
+}
+
+#second .section-1{
+    margin: 0 5vw 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0px;
+}
+#second .section-1 .image-1{
+    margin: 0;
+    max-width: 40vw;
+    height: auto;
+}
+
+#second .image-2{
+    margin: 20px 10vw;
+    width: 80vw;
+    height: 40vw;
+}
+
+/*#############third section#########*/
+
+#third .title{
+    margin: 50px 0 0 50px;
+}
+
+#third .section-1{
+    margin: 0 5vw 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0px;
+}
+#third .section-1 .image-1{
+    margin: 0;
+    max-width: 40vw;
+    height: auto;
+}
+
+/*#############fourth section#########*/
+
+#fourth .title{
     margin: 50px 0 0 50px;
 }
